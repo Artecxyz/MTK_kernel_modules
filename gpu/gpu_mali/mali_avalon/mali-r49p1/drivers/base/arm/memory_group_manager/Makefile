@@ -23,7 +23,7 @@ KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
 ccflags-y = -I$(KO_CODE_PATH)/../../../gpu/arm/midgard/include -I$(DEVICE_MODULES_PATH)/include/
 subdir-ccflags-y += $(ccflags-y)
 
-ifeq ($(CONFIG_MALI_MEMORY_GROUP_MANAGER), y)
+ifneq ($(filter y m,$(CONFIG_MALI_MEMORY_GROUP_MANAGER)),)
 obj-$(CONFIG_MALI_MEMORY_GROUP_MANAGER) += mali_mgm_$(MTK_PLATFORM_VERSION)_r49.o	# rodin 4-8: 原 obj-m 写死门（配方 64 第 6 例）
 mali_mgm_$(MTK_PLATFORM_VERSION)_r49-y := memory_group_manager.o
 
